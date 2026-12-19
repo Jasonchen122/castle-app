@@ -49,6 +49,23 @@
     document.body.classList.add('standalone');
     document.getElementById('app').src = APP_URL;
   }
+
+  // 登入記憶：APP 在 iframe 裡的儲存空間 iPhone 關掉就會清掉，
+  // 所以把登入憑證記在這一頁（主畫面 APP 自己的儲存空間），APP 開啟時再交還給它。
+  var KEY = 'castleToken';
+  function fromApp(origin) { return /^https:\/\/[a-z0-9-]+[-.]script\.googleusercontent\.com$/.test(origin); }
+  window.addEventListener('message', function (e) {
+    if (!fromApp(e.origin) || !e.data || !e.data.castle) return;
+    var d = e.data;
+    if (d.castle === 'hello') {
+      var t = ''; try { t = localStorage.getItem(KEY) || ''; } catch (x) {}
+      e.source.postMessage({ castle: 'token', token: t }, e.origin);
+    } else if (d.castle === 'save' && typeof d.token === 'string') {
+      try { localStorage.setItem(KEY, d.token); } catch (x) {}
+    } else if (d.castle === 'clear') {
+      try { localStorage.removeItem(KEY); } catch (x) {}
+    }
+  });
 </script>
 </body>
 </html>
