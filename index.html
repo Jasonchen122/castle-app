@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>松山公爵的城堡</title>
+<!-- iPhone 主畫面圖示與名稱 -->
+<link rel="apple-touch-icon" sizes="180x180" href="icons/apple-touch-icon.png">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="松山城堡">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<meta name="theme-color" content="#CFE8FF">
+<link rel="icon" type="image/png" sizes="32x32" href="icons/favicon-32.png">
+<link rel="manifest" href="manifest.json">
+<style>
+  body{margin:0;min-height:100vh;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:18px;
+       background:#F6FBFF;color:#1E3A8A;font-family:-apple-system,"PingFang TC","Noto Sans TC",sans-serif;text-align:center;padding:24px;box-sizing:border-box}
+  img{width:140px;height:140px;border-radius:32px;box-shadow:0 6px 0 #CFE8FF}
+  h1{font-size:26px;margin:0}
+  .tip{background:#fff;border-radius:22px;padding:16px 20px;box-shadow:0 4px 0 #CFE8FF;font-size:17px;line-height:1.7;max-width:340px}
+  a.btn{display:block;width:100%;max-width:340px;padding:14px;border-radius:99px;background:#1E3A8A;color:#fff;font-size:18px;text-decoration:none}
+</style>
+</head>
+<body>
+<img src="icons/icon-512.png" alt="松山公爵的城堡">
+<h1>松山公爵的城堡</h1>
+<div class="tip" id="tip">
+  把城堡放到 iPhone 主畫面：<br>
+  1. 用 <b>Safari</b> 打開這一頁<br>
+  2. 點下方的「分享」按鈕 ⬆️<br>
+  3. 選「<b>加入主畫面</b>」→「新增」
+</div>
+<a class="btn" id="go" href="#">進入城堡</a>
+<script>
+  // ★ 把下面網址換成你的 Apps Script 部署網址（/exec 結尾）
+  var APP_URL = 'https://script.google.com/macros/s/XXXXXXXX/exec';
+
+  document.getElementById('go').href = APP_URL;
+  // 從主畫面圖示打開時，直接進入APP
+  var standalone = window.navigator.standalone === true ||
+                   window.matchMedia('(display-mode: standalone)').matches;
+  if (standalone) {
+    document.getElementById('tip').textContent = '城堡大門開啟中…';
+    location.replace(APP_URL);
+  }
+</script>
+</body>
+</html>
