@@ -19,6 +19,10 @@
   img{width:140px;height:140px;border-radius:32px;box-shadow:0 6px 0 #CFE8FF}
   h1{font-size:26px;margin:0}
   .tip{background:#fff;border-radius:22px;padding:16px 20px;box-shadow:0 4px 0 #CFE8FF;font-size:17px;line-height:1.7;max-width:340px}
+  #app{position:fixed;inset:0;width:100%;height:100%;border:0;display:none;background:#F6FBFF}
+  body.standalone{padding:0;background:#CFE8FF}
+  body.standalone > *:not(#app){display:none}
+  body.standalone #app{display:block;top:env(safe-area-inset-top);height:calc(100% - env(safe-area-inset-top))}
   a.btn{display:block;width:100%;max-width:340px;padding:14px;border-radius:99px;background:#1E3A8A;color:#fff;font-size:18px;text-decoration:none}
 </style>
 </head>
@@ -32,17 +36,18 @@
   3. 選「<b>加入主畫面</b>」→「新增」
 </div>
 <a class="btn" id="go" href="#">進入城堡</a>
+<iframe id="app" title="松山公爵的城堡" allow="clipboard-write"></iframe>
 <script>
   // ★ 把下面網址換成你的 Apps Script 部署網址（/exec 結尾）
   var APP_URL = 'https://script.google.com/macros/s/AKfycbzlpium1PxOYR49QP3S_l9e9Gc7vajBnkciUyuJDPnAPDLzE4yMfujhEXBi710QK0AXFw/exec';
 
   document.getElementById('go').href = APP_URL;
-  // 從主畫面圖示打開時，直接進入APP
+  // 從主畫面圖示打開時：不跳轉，直接在本頁滿版顯示 APP（不會出現 Safari 網址列）
   var standalone = window.navigator.standalone === true ||
                    window.matchMedia('(display-mode: standalone)').matches;
   if (standalone) {
-    document.getElementById('tip').textContent = '城堡大門開啟中…';
-    location.replace(APP_URL);
+    document.body.classList.add('standalone');
+    document.getElementById('app').src = APP_URL;
   }
 </script>
 </body>
